@@ -9,7 +9,9 @@ This skill ends at the task files. Do NOT start implementing the feature.
 
 Write in whatever language the SPEC is written in — the breakdown, the questions, and the task files.
 
-Do not spawn subagents. Read and search the codebase yourself, in this context.
+Don't spawn subagents for code you know where to find — task titles have to use the project's existing vocabulary, and a subagent hands back a summary instead of the words themselves. Read and search yourself, in this context.
+
+The exception is a genuinely wide search — sweeping an unfamiliar codebase across many files and naming conventions for a small answer. There the fan-out is worth the handoff; dispatch a read-only search subagent, where your agent has one, and keep the file dumps out of the breakdown.
 
 ## Step 0 — Locate the SPEC
 
