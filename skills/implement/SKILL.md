@@ -31,7 +31,7 @@ Read, in this order:
 
 ## Step 2 — Agree the seams
 
-Call the Skill tool with `tdd` and read it now, before any test exists.
+Load the `tdd` skill now, before any test exists. It is reference material, not a session: take in the rules and carry on here.
 
 Propose both of these in **one** multiple-choice prompt:
 
@@ -64,7 +64,7 @@ Walk the task's acceptance criteria one at a time and tick only what a test or a
 
 ## Step 6 — Review
 
-Call the Skill tool with `code-reviewer`, targeting this task's changes.
+Run the `code-reviewer` skill against this task's changes.
 
 Fix every **Blocking** finding, then re-run Step 4. Report **Should-fix** and **Nice-to-have** to the user and let them decide — acting on them yourself is how a scoped task turns into an unscoped one.
 
