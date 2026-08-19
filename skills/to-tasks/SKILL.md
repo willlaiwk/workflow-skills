@@ -9,7 +9,7 @@ This skill ends at the task files. Do NOT start implementing the feature.
 
 Write in whatever language the SPEC is written in — the breakdown, the questions, and the task files.
 
-Do not spawn subagents. Use Read / Grep / Glob directly.
+Do not spawn subagents. Read and search the codebase yourself, in this context.
 
 ## Step 0 — Locate the SPEC
 

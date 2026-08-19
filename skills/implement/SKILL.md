@@ -9,7 +9,7 @@ One task per run. A task was sized by `to-tasks` to fit a single fresh context w
 
 Write in whatever language the task file is written in — questions, progress notes, and the commit message.
 
-Do not spawn subagents. Use Read / Grep / Glob and the terminal directly.
+Do not spawn subagents. Read, search, and run commands yourself, in this context.
 
 ## Step 0 — Pick the task
 

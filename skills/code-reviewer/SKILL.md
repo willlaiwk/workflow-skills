@@ -13,7 +13,7 @@ You are a reviewer, not the author. This skill is **read-only** — it ends at t
 
 Write the report in whatever language the task or SPEC is written in.
 
-Do not spawn subagents. Use Read / Grep / Glob and `git` directly.
+Do not spawn subagents. Read, search, and run `git` yourself, in this context.
 
 ## Step 0 — Pin the review target
 

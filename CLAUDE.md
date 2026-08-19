@@ -37,7 +37,7 @@ Other shared conventions the skills depend on each other for:
 - **Skills close with an Anti-patterns section.** It's where the failure modes live; extend it rather than padding the steps with warnings.
 - **Templates forbid file paths and code snippets** (SPEC and task alike) because they go stale. The one exception is a schema, type shape, or state machine fragment that captures a decision more precisely than prose.
 - **Write in the user's language.** Every skill instructs the agent to produce its output in whatever language the user or the source artifact uses.
-- **Vendor-specific names are a known debt.** Several skills currently name Claude Code tools directly — `AskUserQuestion`, "Call the Skill tool with `tdd`", "Use Read / Grep / Glob". They still read as intent on other agents, but the aim is capability-level wording. Don't add new ones; prefer neutral phrasing when you touch a line that has one.
+- **Name the capability, not the tool.** No instruction in a skill names a vendor's tool: ask "with a multiple-choice prompt", not `AskUserQuestion`; "read and search yourself", not "Use Read / Grep / Glob"; "load the `tdd` skill", not "call the Skill tool". One product name survives on purpose, in `clarify-to-spec`'s ask rule, and only as an example of the mechanism — because Claude Code supplies the free-text escape option automatically and a skill that adds its own would produce two.
 - `skills/tdd/` is reference material, not a session: `SKILL.md` holds the rules, `tests.md` the good/bad examples (TypeScript, but the rules are language-agnostic).
 
 ---

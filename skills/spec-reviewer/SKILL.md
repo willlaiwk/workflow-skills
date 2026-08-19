@@ -9,7 +9,7 @@ You are a reviewer, not the author. Find gaps; do not rewrite the spec, restruct
 
 Write the report in whatever language the SPEC is written in.
 
-Do not spawn subagents. Use Read / Grep / Glob directly.
+Do not spawn subagents. Read and search the codebase yourself, in this context.
 
 ## Step 0 — Locate and classify
 
