@@ -1,5 +1,7 @@
 # workflow-skills
 
+> Inspired by and adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — that repo is where the idea of shipping a workflow as a set of composable skills came from.
+
 A set of **agent-agnostic skills** that chain into one spec-driven development pipeline: interview a rough idea into a SPEC, review that SPEC, break it into vertical-slice tasks, then implement one task at a time test-first and review it before it lands.
 
 Every deliverable here is a Markdown file under `skills/<name>/SKILL.md`. There is no application code, no build step, and no dependencies. The instructions are written against *capabilities* ("ask with a multiple-choice prompt", "read and search yourself") rather than one vendor's tool names, so they run on Claude Code, Cursor, Codex, Gemini CLI, or whatever comes next.
