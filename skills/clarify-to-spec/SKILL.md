@@ -53,7 +53,7 @@ Skip straight to Phase 2 if the user says to just write the spec, or if the conv
 
 ## Phase 2 — Write the SPEC
 
-1. Choose the path: `docs/specs/<slug>.md`, relative to the project root, with a kebab-case slug describing the feature. Create the directory if it doesn't exist.
+1. Choose the path: `docs/specs/<spec-slug>/spec.md`, relative to the project root, with a kebab-case `<spec-slug>` describing the feature. Create the directory if it doesn't exist.
 
 2. If this involves code changes, sketch the **seams** you'd test the feature at before writing. Prefer existing seams to new ones. Use the highest seam possible. The fewer seams, the better — one is ideal. Check the seams with the user, then write.
 

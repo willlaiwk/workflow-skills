@@ -13,7 +13,7 @@ Do not spawn subagents. Use Read / Grep / Glob directly.
 
 ## Step 0 — Locate and classify
 
-Take the spec path from the skill argument. If none was given, glob `docs/specs/*.md`; if several exist, use `AskUserQuestion` to let the user pick — never review one they didn't intend.
+Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, use `AskUserQuestion` to let the user pick — never review one they didn't intend.
 
 Then classify it, because the rubric flexes on both axes:
 

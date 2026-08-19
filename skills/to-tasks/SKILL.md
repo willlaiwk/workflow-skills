@@ -13,7 +13,7 @@ Do not spawn subagents. Use Read / Grep / Glob directly.
 
 ## Step 0 — Locate the SPEC
 
-Take the spec path from the skill argument. If none was given, glob `docs/specs/*.md`; if several exist, use `AskUserQuestion` to let the user pick — never split one they didn't intend.
+Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, use `AskUserQuestion` to let the user pick — never split one they didn't intend.
 
 If a SPEC was just written earlier in this conversation, use it. Don't ask again.
 
@@ -74,7 +74,7 @@ Iterate until the user approves. Only then write files.
 
 ## Step 6 — Write the task files
 
-Write to `docs/specs/<spec-slug>/tasks/NN-<slug>.md`, where `<spec-slug>` is the SPEC's filename without extension. Create the directory if it doesn't exist. **One task per file — never a single combined file.**
+Write to `docs/specs/<spec-slug>/tasks/NN-<slug>.md`, where `<spec-slug>` is the name of the directory containing the SPEC. Create the directory if it doesn't exist. **One task per file — never a single combined file.**
 
 `NN` starts at `01` and runs in dependency order, blockers first. When tasks are added later, keep numbering upward; never renumber existing files. The number is the stable id that Blocked by points at, and renumbering breaks every reference to it.
 
