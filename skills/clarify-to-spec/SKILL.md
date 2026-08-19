@@ -41,7 +41,9 @@ Settled: <N> · frontier: ~<M> left
 
 When a question needs a fact from the environment — file contents, an existing implementation, a package version, a config value — go find it yourself with Read / Grep / Glob / WebFetch. Never ask the user for something you could look up. Look it up first, then ask the decision that depends on it.
 
-Don't spawn subagents for this. Use the tools directly.
+Don't spawn subagents for a fact you know where to find — a targeted Read / Grep / Glob is cheaper and gives you the fact itself, not a summary of it. In a one-question-at-a-time interview the lookup sits on the critical path, so a subagent's cold start buys you nothing.
+
+The exception is a genuinely wide search — sweeping an unfamiliar codebase across many files and naming conventions for a small answer. There the fan-out is worth the handoff; dispatch a read-only search subagent (Explore, if your environment has it) and keep the file dumps out of the interview.
 
 ### When Phase 1 ends
 
