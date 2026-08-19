@@ -13,7 +13,7 @@ Do not spawn subagents. Use Read / Grep / Glob directly.
 
 ## Step 0 — Locate and classify
 
-Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, use `AskUserQuestion` to let the user pick — never review one they didn't intend.
+Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, let the user pick with a multiple-choice prompt — never review one they didn't intend.
 
 Then classify it, because the rubric flexes on both axes:
 
@@ -118,7 +118,7 @@ Verdict, one of three:
 4. **Should-fix**, same shape, more briefly.
 5. **Nice-to-have**, one line each.
 6. Traceability summary: only the high-risk uncovered stories and the ACs with no verification path. Not a full matrix dump.
-7. Close with `AskUserQuestion`: apply the fixes to the SPEC, or leave it. Where a gap needs a human decision (which default to pick, which trade-off to take), present the candidates as options — do not decide it yourself and write it in.
+7. Close with a multiple-choice prompt: apply the fixes to the SPEC, or leave it. Recommended option first, and a last option for an answer of their own. Where a gap needs a human decision (which default to pick, which trade-off to take), present the candidates as options — do not decide it yourself and write it in.
 
 ## Anti-patterns
 

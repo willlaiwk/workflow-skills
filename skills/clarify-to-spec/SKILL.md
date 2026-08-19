@@ -19,13 +19,13 @@ Each answer reshapes the tree — settled decisions push the frontier outward an
 
 ### How to ask
 
-**Always use the `AskUserQuestion` tool, with exactly one entry in `questions`.** Put your recommended option first and mark it `(recommended)`.
+**Always ask with a multiple-choice prompt** — on Claude Code that is the `AskUserQuestion` tool, with exactly one entry in `questions`; on any other agent, its equivalent, or a plain numbered list. Put your recommended option first and mark it `(recommended)`. **Always leave a last option for an answer of the user's own** — "none of these, I'll say it myself". Where the prompt mechanism supplies that escape hatch automatically (Claude Code's does), don't add a second one.
 
 **Never ask an open-ended question.** The user may not know what they want yet — an open question hands the thinking back to them and gets a shrug. Your job is to convert every fuzzy area into 2–4 concrete, mutually exclusive candidate answers they can simply react to. Reacting to a real option is easy; inventing one from nothing is not.
 
 If you can't name concrete candidates for something, that's not a signal to ask openly — it's a signal you haven't researched enough. Go read the code, the docs, the prior art, then come back with candidates.
 
-When a topic genuinely has many possible answers, pick the 3–4 most plausible and let the tool's automatic "Other" option catch the rest. That escape hatch belongs to the user; it is not yours to fall back on.
+When a topic genuinely has many possible answers, pick the 3–4 most plausible and let that escape hatch catch the rest. It belongs to the user; it is not yours to fall back on.
 
 Give every option a `description` that says what it actually means and what it costs — the tradeoff, not a restatement of the label. Where the choice is between concrete artifacts the user needs to see side by side (a file layout, a format, a schema shape, a snippet), put them in `preview`.
 

@@ -13,7 +13,7 @@ Do not spawn subagents. Use Read / Grep / Glob directly.
 
 ## Step 0 — Locate the SPEC
 
-Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, use `AskUserQuestion` to let the user pick — never split one they didn't intend.
+Take the spec path from the skill argument. If none was given, glob `docs/specs/*/spec.md`; if several exist, let the user pick with a multiple-choice prompt — never split one they didn't intend.
 
 If a SPEC was just written earlier in this conversation, use it. Don't ask again.
 
@@ -68,7 +68,7 @@ Present the breakdown as a numbered list. For each task:
 
 Then the coverage gaps from Step 4.
 
-Ask with `AskUserQuestion`: is the granularity right (too coarse / too fine)? Are the blocking edges real? Should anything be merged or split further? **Always lead with your own recommended answer** — the user should be able to say "go with yours" without thinking from scratch.
+Ask with a multiple-choice prompt: is the granularity right (too coarse / too fine)? Are the blocking edges real? Should anything be merged or split further? **Always lead with your own recommended answer** — the user should be able to say "go with yours" without thinking from scratch — and close the options with one for an answer of their own, so a breakdown you didn't think of has somewhere to go.
 
 Iterate until the user approves. Only then write files.
 

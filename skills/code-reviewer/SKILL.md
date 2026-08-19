@@ -93,7 +93,7 @@ Three headings — `## Task / Spec`, `## Standards`, `## Tests` — each carryin
 
 Close with one line: the count per axis, and each axis's worst finding. No single overall winner — that ranking is exactly what the separation exists to prevent.
 
-Then `AskUserQuestion`: fix now, or leave it. Where a finding needs a human decision, present the candidates as options rather than deciding it yourself.
+Then ask with a multiple-choice prompt: fix now, or leave it. Recommended option first, and a last option for an answer of their own. Where a finding needs a human decision, present the candidates as options rather than deciding it yourself.
 
 ## Why three axes
 

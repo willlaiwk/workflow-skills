@@ -13,7 +13,7 @@ Do not spawn subagents. Use Read / Grep / Glob and the terminal directly.
 
 ## Step 0 — Pick the task
 
-The skill argument may be a task file path or a number (`03`). With no argument, glob `docs/specs/*/tasks/*.md`; if more than one spec has tasks, use `AskUserQuestion` to let the user pick the spec — never implement from one they didn't intend.
+The skill argument may be a task file path or a number (`03`). With no argument, glob `docs/specs/*/tasks/*.md`; if more than one spec has tasks, let the user pick the spec with a multiple-choice prompt — never implement from one they didn't intend.
 
 Then read every task file in that directory and pick the **lowest-numbered task whose `Status` is `ready-for-agent` and whose every `Blocked by` task is `done`**.
 
@@ -33,12 +33,12 @@ Read, in this order:
 
 Call the Skill tool with `tdd` and read it now, before any test exists.
 
-Propose, in one `AskUserQuestion`:
+Propose both of these in **one** multiple-choice prompt:
 
 - The **seams** this task gets tested at — taken from the SPEC's Testing Decisions where it names them, proposed by you where it doesn't.
 - The **slice order** — which acceptance criterion each red → green cycle covers, in the order you'll do them.
 
-**Lead with your own recommended answer**, so the user can say "go with yours" without thinking from scratch. No test gets written at an unconfirmed seam.
+**Lead with your own recommended answer**, so the user can say "go with yours" without thinking from scratch, and leave a last option for an answer of their own — the seams you propose are a starting point, not the menu. No test gets written at an unconfirmed seam.
 
 ## Step 3 — Run the loop
 
