@@ -33,10 +33,11 @@ Read, in this order:
 
 Load the `tdd` skill now, before any test exists. It is reference material, not a session: take in the rules and carry on here.
 
-Propose both of these in **one** multiple-choice prompt:
+Propose all three of these in **one** multiple-choice prompt:
 
 - The **seams** this task gets tested at — taken from the SPEC's Testing Decisions where it names them, proposed by you where it doesn't.
 - The **slice order** — which acceptance criterion each red → green cycle covers, in the order you'll do them.
+- Any criterion the SPEC's Testing Decisions declares **manually verified** — it gets a manual slice, not a red → green cycle, taking its own place in that same order. A manual slice needs **both** the SPEC's declaration and the task's `(manual — SPEC ACN)` marker; the marker points at the decision, it is never the decision. Where the two disagree in either direction, stop and report the breakdown rather than picking a side — and where you think a criterion can't be tested but the SPEC never said so, stop and ask. A criterion with neither takes the automated path; reclassifying one yourself turns the loop's one exception into an escape hatch.
 
 **Lead with your own recommended answer**, so the user can say "go with yours" without thinking from scratch, and leave a last option for an answer of their own — the seams you propose are a starting point, not the menu. No test gets written at an unconfirmed seam.
 
@@ -50,6 +51,13 @@ Set the task file's `Status` to `in-progress`, then loop. One acceptance criteri
 
 Run the single test file every cycle and typecheck regularly; the full suite waits for Step 4. Do not refactor inside the loop, and do not build anything the current criterion doesn't demand.
 
+A criterion the SPEC declared manually verified gets a **manual slice** instead, at its place in the agreed order:
+
+1. Write the least code that satisfies the criterion — the loop's rule, minus the test that can't exist. Nothing the criterion doesn't demand.
+2. Carry out the declared check where the SPEC names you as the performer. Where it names someone else — QA, the user — set the check up, hand it over, and wait for their result. Never run it in their place, and never record a pass nobody reported.
+3. Append the outcome to the task file under a `## Manual verification record` heading: the criterion, who performed it, what they did, what they observed, and pass or fail. Write it before Step 6 — that record is the only evidence this criterion will ever have, and the review reads it there.
+4. A fail is not a tick. Fix, then have the check run again — by you or by the named performer, whichever the SPEC said — the way a red test is fixed rather than weakened.
+
 If a cycle reveals the plan was wrong — the seam can't observe the behaviour, or a criterion needs a decision nobody made — stop the loop and say so. Don't reshape the task around the obstacle in silence.
 
 ## Step 4 — Verify the whole thing
@@ -60,7 +68,7 @@ Green means green. A pre-existing failure is worth reporting, not adopting: say 
 
 ## Step 5 — Check yourself against the ACs
 
-Walk the task's acceptance criteria one at a time and tick only what a test or a real run actually verified. Anything you couldn't verify stays unticked and gets named in your report — an unearned checkbox is worse than an empty one, because it stops the next person looking.
+Walk the task's acceptance criteria one at a time and tick only what a test or a real run actually verified — for a manually verified criterion, the evidence is the manual verification record in the task file, not the fact that the SPEC allowed a manual check. Anything you couldn't verify stays unticked and gets named in your report — an unearned checkbox is worse than an empty one, because it stops the next person looking.
 
 ## Step 6 — Review
 
@@ -81,6 +89,6 @@ Do not push, open a PR, or switch branches. The next task is the next run of thi
 - **Building past the acceptance criteria.** Everything you write traces to a criterion of *this* task. Groundwork for the next task belongs to the next task.
 - **Touching Out of Scope.** The SPEC already decided; a task cannot overrule it.
 - **All the tests, then all the code.** That's horizontal slicing — see `tdd`.
-- **Editing other tasks' files.** You update the `Status` of the one you're implementing, nothing else.
+- **Editing other tasks' files.** On the task you're implementing you write the `Status`, the criterion ticks, and the manual verification record — nothing else there, and nothing at all in the others.
 - **Committing before green**, or before the review's Blocking findings are fixed.
 - **Silently repairing the breakdown.** A missing dependency, a criterion the task can't satisfy, a blocker `to-tasks` didn't see — report it; changing the task set is the user's call.

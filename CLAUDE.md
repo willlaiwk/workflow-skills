@@ -26,7 +26,7 @@ Other shared conventions the skills depend on each other for:
 
 - **Task front matter.** `Blocked by:` points at the two-digit `NN` prefix, `Implements:` at SPEC story and AC numbers, `Status:` runs `ready-for-agent` → `in-progress` → `done` and only `implement` advances it. `NN` is a stable id: new tasks number upward, existing files are never renumbered.
 - **SPEC section names.** `spec-reviewer`, `to-tasks`, `implement`, and `code-reviewer` all read *Acceptance Criteria*, *Implementation Decisions*, *Testing Decisions*, and *Out of Scope* by name. A code-change spec has Implementation/Testing Decisions; a plan-or-decision spec replaces both with a single *Decisions* section.
-- **Seams.** `tdd` defines the term; the SPEC's Testing Decisions declares them, `implement` Step 2 confirms them with the user, and `code-reviewer` Axis C grades the tests against them.
+- **Seams.** `tdd` defines the term; the SPEC's Testing Decisions declares them, `implement` Step 2 confirms them with the user, and `code-reviewer` Axis C grades the tests against them. Testing Decisions is also the one place an AC can be declared *manually verified* — the only authorisation for `implement` to leave the red → green loop, and what `code-reviewer` demands a record against.
 
 ## Conventions when editing a skill
 

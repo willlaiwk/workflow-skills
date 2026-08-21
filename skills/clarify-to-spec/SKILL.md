@@ -57,7 +57,7 @@ Skip straight to Phase 2 if the user says to just write the spec, or if the conv
 
 1. Choose the path: `docs/specs/<spec-slug>/spec.md`, relative to the project root, with a kebab-case `<spec-slug>` describing the feature. Create the directory if it doesn't exist.
 
-2. If this involves code changes, sketch the **seams** you'd test the feature at before writing. Prefer existing seams to new ones. Use the highest seam possible. The fewer seams, the better — one is ideal. Check the seams with the user, then write.
+2. If this involves code changes, sketch the **seams** you'd test the feature at before writing. Prefer existing seams to new ones. Use the highest seam possible. The fewer seams, the better — one is ideal. Check all three with the user — the seams, whatever will need a manual check instead of a test, and any test level you're deliberately omitting — then write.
 
 3. Write the file using the template below and tell the user the path. **Stop there. Do not start implementing.**
 
@@ -110,7 +110,11 @@ only, not a working demo.
 ## Testing Decisions
 
 - What makes a good test here (test external behavior, not implementation details)
-- Which modules get tested
+- The seams the tests observe behaviour at — the ones agreed with the user above
+- Which ACs a manual check verifies instead of a test, who performs it, and why it can't
+  be automated — this is the only thing that authorises `implement` to leave the red → green
+  loop, so an AC not named here gets a test
+- Which test levels are deliberately omitted, with the reason
 - Prior art — similar tests already in the codebase
 
 ## Out of Scope

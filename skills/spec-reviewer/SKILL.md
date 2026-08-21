@@ -25,7 +25,7 @@ Then classify it, because the rubric flexes on both axes:
 Every dimension below reads from this, so extract it once, up front:
 
 - Story numbers, AC numbers, and each AC's `(stories: …)` tag.
-- The test seams and test cases named in Testing Decisions — specifically, **which layers or modules are declared testable, and which are declared out of scope**.
+- The seams named in Testing Decisions, **which ACs are declared manually verified and on what stated reason, and the test levels declared deliberately omitted**.
 - The Out of Scope list.
 - Every factual claim the spec makes about the world: existing modules, functions, packages, versions, prior art, "there is no existing X".
 
@@ -72,9 +72,11 @@ The dimension most reviews skip, and usually the highest-yield one.
 
 **5a — Story ↔ AC coverage.** List stories with no AC. Report only the ones that are *high-risk and unverified* — subjective quality bars, accessibility, security, anything expensive to get wrong. Do not report the raw count of uncovered stories; the template explicitly does not want one AC per story.
 
-**5b — AC ↔ test seam.** Walk every AC and ask: *what actually verifies this?* Automated test, manual check, or nothing. Then cross-check against Testing Decisions and Out of Scope. **When an AC's behaviour lives in a layer the Testing Decisions excludes, and E2E is also out of scope, that AC has no path to verification at all** — the spec has acceptance criteria that cannot be accepted. That is Blocking, and it is invisible to a D1–D4 pass.
+**5b — AC ↔ test seam.** Walk every AC and ask: *what actually verifies this?* Automated test, manual check, or nothing. Then cross-check against Testing Decisions and Out of Scope. **An AC with neither a seam that observes it nor a declared manual check has no path to verification at all** — the spec has acceptance criteria that cannot be accepted. The case that hides best: no named seam can both exercise the AC's conditions and observe its outcome, while E2E — the remaining candidate — is a test level the Testing Decisions deliberately omits. That is Blocking, and it is invisible to a D1–D4 pass.
 
-**5c — Reverse traceability.** Does every test case in Testing Decisions trace back to some AC or story? Tests with no stated purpose usually mean an unstated requirement.
+A manual check counts as a verification path only where the spec names the AC it covers, says who does what, and gives the reason it can't be automated. "Verified manually" on its own is the absence of a plan — and downstream it is read as permission to skip the test.
+
+**5c — Reverse traceability.** Does every behaviour Testing Decisions says will be verified trace back to some AC or story? Verification work with no stated purpose usually means an unstated requirement.
 
 ### D6 — ★ Consistency and fact-checking
 

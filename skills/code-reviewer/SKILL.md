@@ -25,7 +25,7 @@ Confirm the ref resolves (`git rev-parse <point>`) and the diff is non-empty **b
 
 ## Step 1 — Gather the three sources
 
-- **The ask.** The task file, and the parent SPEC's stories, acceptance criteria, Testing Decisions (which seams were declared), and **Out of Scope** list. Where the change has no task or spec, say so in the report and skip Axis A — do not invent the requirement from the diff.
+- **The ask.** The task file, and the parent SPEC's stories, acceptance criteria, Testing Decisions (which seams were declared, and which criteria were declared manually verified), and **Out of Scope** list. Where the change has no task or spec, say so in the report and skip Axis A — do not invent the requirement from the diff.
 - **The standards.** Whatever the repo documents: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, and the conventions visible in neighbouring code.
 - **The smell baseline**, below.
 
@@ -77,11 +77,11 @@ Say which is which; skip what the linter or formatter already catches.
 - **Behaviour or implementation** — mocked internal collaborators, private methods, assertions on call counts, verification through a side channel.
 - **Tautological** — the expected value recomputed the way the code computes it, so the test passes by construction.
 - **Horizontal slicing** — a bulk of tests written against imagined shape rather than one per delivered behaviour.
-- **The coverage question, per criterion:** for each acceptance criterion, is there a test that would go **red if that behaviour broke**? A criterion with no such test is unverified no matter how many tests surround it.
+- **The coverage question, per criterion:** for each acceptance criterion, is there a test that would go **red if that behaviour broke**? A criterion with no such test is unverified no matter how many tests surround it. The one exception is a criterion the SPEC's Testing Decisions declares **manually verified**: there the question is whether the task file's manual verification record shows that check actually carried out — by whom, and what it observed. A manual criterion the SPEC never declared, or a declared one with no record of being run, is unverified all the same.
 
 ## Step 3 — Grade
 
-- **Blocking** — the change doesn't deliver what was asked, or ships something that will be wrong in production: a missing criterion, an Out of Scope violation, a criterion no test would catch breaking, a hard standards violation.
+- **Blocking** — the change doesn't deliver what was asked, or ships something that will be wrong in production: a missing criterion, an Out of Scope violation, a criterion neither protected by a test that would go red if it broke nor covered by a declared manual check with an execution record, a hard standards violation.
 - **Should-fix** — a real defect with a safe workaround, or a smell strong enough that the next editor will trip on it.
 - **Nice-to-have** — naming, an undocumented rationale, a judgement call that could go either way.
 

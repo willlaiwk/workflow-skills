@@ -24,7 +24,7 @@ If a SPEC was just written earlier in this conversation, use it. Don't ask again
 Every later step reads from this, so extract it once, up front:
 
 - Story numbers.
-- AC numbers and each AC's `(stories: …)` tag.
+- AC numbers and each AC's `(stories: …)` tag, and which ACs the Testing Decisions declares **manually verified**.
 - Implementation Decisions: the modules, interfaces, and contracts the work touches.
 - **The Out of Scope list.**
 
@@ -103,6 +103,10 @@ layer-by-layer implementation list.
 ```
 
 `Status` runs `ready-for-agent` → `in-progress` → `done`; the `implement` skill advances it as it works the task.
+
+Where a criterion traces back to an AC the SPEC declared manually verified, mark that one line `(manual — SPEC AC2)`. Only those lines — a task's checklist rarely maps one-to-one onto the SPEC's ACs, and `implement` otherwise has to guess which of its own criteria the exception covers.
+
+For the same reason, a criterion that mixes behaviour from a manually verified AC with behaviour from an automatically verified one gets **split into two lines**. A `(manual — SPEC ACN)` marker exempts only the behaviour belonging to the AC it names; left on a mixed line it would carry testable behaviour out of the loop with it.
 
 Same prohibition the SPEC template carries: **no specific file paths or code snippets** — they go stale fast. One exception: where a decision is captured more precisely by a schema, type shape, or state machine than by prose, inline just that fragment. The decision-rich parts only, not a working demo.
 
